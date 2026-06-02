@@ -1,0 +1,6 @@
+hapi
+matplotlib
+numpy
+pandas
+PyYAML
+scipy

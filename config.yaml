@@ -1,0 +1,59 @@
+# HITRAN / HAPI 数据配置
+hitran:
+  # HAPI 本地数据库目录。首次运行时会把下载的 HITRAN 谱线数据保存在这里。
+  db_dir: hitran_data
+
+  # HAPI 中的数据表名称，也会用于生成输出文件名前缀。
+  table_name: CH2O
+
+  # HITRAN 分子编号。CH2O 的 molecule_id 为 20。
+  molecule_id: 20
+
+  # 同位素编号。1 通常表示该分子的主同位素。
+  isotopologue_id: 1
+
+# 计算波段配置
+range:
+  # 波长下限，单位 um。
+  # 程序会自动换算为 HAPI 使用的波数 cm-1。
+  wavelength_min_um: 3.0
+
+  # 波长上限，单位 um。
+  wavelength_max_um: 6.0
+
+  # 波数采样步长，单位 cm-1。
+  # 数值越小，谱线越细，计算量和输出 CSV 体积也越大。
+  omega_step: 0.01
+
+# 气体环境参数
+environment:
+  # 温度，单位 K。
+  temperature: 296.0
+
+  # 压力，单位 atm。
+  pressure: 1.0
+
+# 峰值提取参数
+peaks:
+  # 归一化吸收强度的峰值阈值。
+  # 例如 0.01 表示只保留强度大于最大吸收强度 1% 的峰。
+  height_threshold: 0.01
+
+  # 峰值之间允许的最小波长间距，单位 um。
+  # 如果多个峰靠得太近，程序会优先保留吸收更强的峰。
+  min_spacing_um: 0.02
+
+# 包络线平滑参数
+envelope:
+  # Savitzky-Golay 平滑窗口长度。
+  # 必须为奇数；如果配置为偶数，程序会自动减 1。
+  smooth_window: 801
+
+  # Savitzky-Golay 多项式阶数。
+  # 该值必须小于 smooth_window。
+  smooth_polyorder: 3
+
+# 输出配置
+output:
+  # CSV 和 PNG 的输出目录。该目录已被 .gitignore 忽略，不会提交输出结果。
+  dir: outputs

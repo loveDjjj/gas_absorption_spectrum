@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+.venv/
+venv/
+env/
+
+hitran_data/
+outputs/
+
+# 旧版 test.py 在项目根目录生成的输出文件
+/*_line_by_line_data.csv
+/*_line_by_line_peak_points.csv
+/*_envelope_data.csv
+/*_line_by_line_peaks_envelope.png
